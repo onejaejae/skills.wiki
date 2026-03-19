@@ -1,6 +1,6 @@
 # Skills 카탈로그
 
-Claude Code에서 사용할 수 있는 user-scope 스킬 26개의 가이드입니다.
+Claude Code에서 사용할 수 있는 user-scope 스킬 36개의 가이드입니다.
 **"지금 나한테 필요한 스킬이 뭐지?"** 를 빠르게 찾기 위한 문서입니다.
 
 ---
@@ -35,6 +35,16 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 26개의 가이드입�
 | 새 스킬을 만들고 싶을 때 | `/skill-creator` | 스킬 생성 6단계 가이드 |
 | 어떤 스킬을 써야 할지 모를 때 | `/skill-guide` | 상황에 맞는 스킬 추천 |
 | 스킬을 TDD로 테스트하고 싶을 때 | `/writing-skills` | TDD 기반 스킬 작성 및 검증 |
+| 버그를 근본 원인부터 잡고 싶을 때 | `/bugfix` | 진단 → spec.json → 자동 수정 원샷 파이프라인 |
+| push 전 변경사항을 검증하고 싶을 때 | `/check` | 프로젝트 룰 체크리스트 기반 검증 |
+| PR 후 배운 것을 기록하고 싶을 때 | `/compound` | PR 컨텍스트에서 러닝 문서 추출 |
+| 중요한 결정에 다중 관점이 필요할 때 | `/council` | 동적 패널 + 적대적 토론 위원회 |
+| spec.json을 실행하고 싶을 때 | `/execute` | spec.json 기반 자동 실행 오케스트레이터 |
+| GitHub 이슈를 만들어야 할 때 | `/issue` | 코드베이스 영향 분석 + 구조화된 이슈 생성 |
+| 작업이 확실히 끝날 때까지 반복하고 싶을 때 | `/ralph` | DoD 기반 반복 완료 루프 |
+| 산출물 품질을 루브릭으로 개선하고 싶을 때 | `/rulph` | 멀티 모델 채점 + 자율 개선 루프 |
+| 변경의 영향 범위를 빠르게 파악하고 싶을 때 | `/scope` | 병렬 에이전트로 변경 범위 분석 (~90초) |
+| 빠른 Go/No-Go 판단이 필요할 때 | `/tribunal` | Risk/Value/Feasibility 3관점 적대적 리뷰 |
 
 ---
 
@@ -61,14 +71,17 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 26개의 가이드입�
 | `reference-seek` | 내부 패턴 + GitHub + 공식 문서에서 참고 코드 탐색 |
 | `tech-decision` | 기술 A vs B 체계적 비교 분석 및 점수화 |
 
-### [[Review-Skills|리뷰]] (2개)
+### [[Review-Skills|리뷰/검증]] (5개)
 
 | 스킬 | 설명 |
 |---|---|
 | `pr-reviewer` | 5가지 관점 체크리스트 기반 PR 코드 리뷰 |
 | `pr-review-handler` | PR 리뷰 코멘트 분류 및 일괄 처리 + 자동 답글 |
+| `check` | push 전 프로젝트 룰 체크리스트 기반 변경사항 검증 |
+| `tribunal` | Risk/Value/Feasibility 3관점 적대적 리뷰 (Go/No-Go) |
+| `council` | 동적 패널 다중 관점 토론 위원회 + step-back 심판 |
 
-### [[Automation-Skills|자동화]] (4개)
+### [[Automation-Skills|자동화]] (7개)
 
 | 스킬 | 설명 |
 |---|---|
@@ -76,6 +89,9 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 26개의 가이드입�
 | `notion-article-curation` | 아티클 링크를 노션 DB에 자동 추가 |
 | `notion-task-creator` | 노션 태스크 DB에 태스크 자동 생성 |
 | `agent-team` | 에이전트 팀 구조 설계 및 실행 프롬프트 생성 |
+| `issue` | 코드베이스 영향 분석 + 구조화된 GitHub 이슈 생성 |
+| `compound` | PR 컨텍스트에서 러닝 문서 추출 및 저장 |
+| `ralph` | DoD 기반 반복 완료 루프 (Stop hook + 독립 검증) |
 
 ### [[Thinking-Skills|사고 도구]] (2개)
 
@@ -84,11 +100,14 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 26개의 가이드입�
 | `stepback` | 한 발 물러서 방향 점검 (10줄 이내) |
 | `mirror` | 이해한 내용을 구조화해서 확인 |
 
-### [[Coding-Skills|코딩]] (1개)
+### [[Coding-Skills|코딩/실행]] (4개)
 
 | 스킬 | 설명 |
 |---|---|
 | `explaining-code` | 코드 동작 원리를 데이터 추적, 다이어그램, 비유로 설명 |
+| `bugfix` | 근본 원인 진단 → spec.json → 자동 수정 원샷 파이프라인 |
+| `execute` | spec.json 기반 자동 실행 오케스트레이터 |
+| `scope` | 병렬 에이전트로 변경 범위/영향 분석 (~90초) |
 
 ### [[Content-Skills|콘텐츠]] (3개)
 
@@ -98,10 +117,11 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 26개의 가이드입�
 | `genspark-presentation` | GenSpark PPT 생성용 아웃라인 작성 |
 | `figma-analyzer` | Figma 디자인에서 도메인/제품 이해 추출 |
 
-### [[Meta-Skills|메타]] (3개)
+### [[Meta-Skills|메타]] (4개)
 
 | 스킬 | 설명 |
 |---|---|
 | `skill-creator` | 새 스킬 생성 가이드 (init → edit → package) |
 | `skill-guide` | 상황에 맞는 스킬 추천 |
 | `writing-skills` | TDD 기반 스킬 작성 및 테스트 |
+| `rulph` | 멀티 모델 루브릭 채점 + 자율 개선 루프 |

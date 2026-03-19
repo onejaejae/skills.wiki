@@ -111,3 +111,82 @@ GitHub PR 생성, 노션 연동, 에이전트 팀 설계 등 반복 작업을 �
 - 멀티 에이전트는 토큰 비용이 ~15배 높습니다
 - 에이전트 수는 3-5개를 권장합니다
 - 5가지 토폴로지: Sequential Pipeline, Parallel Specialists, Generator+Critic, Map-Reduce, Competing Hypotheses
+
+---
+
+## issue
+
+### 특징
+코드베이스 전체를 분석하여 **영향 범위를 파악**한 뒤, 구조화된 GitHub 이슈를 생성합니다.
+발견 사항을 3가지 신뢰도(AI 검증 완료 / 판단 필요 / 사람 확인 필요)로 분류합니다.
+
+### 언제 쓰나
+- 조사 결과를 추적 가능한 GitHub 이슈로 만들고 싶을 때
+- 버그를 직접 고치기보다 이슈로 등록해야 할 때
+
+### 시나리오 예시
+> "/issue 로그인 시 간헐적 세션 만료" → 병렬 영향 분석(관련 코드, 의존성, 테스트 커버리지, git 히스토리) → 3단계 신뢰도 분류 → 이슈 미리보기 → 사용자 확인 → `gh issue create` + 자동 라벨
+
+### 트리거 키워드
+`/issue`, `이슈 만들어`, `issue 만들자`, `깃헙 이슈`
+
+### 관련 스킬
+- **직접 수정**: `/bugfix` (이슈 등록 대신 바로 고칠 때)
+- **범위 파악**: `/scope` (이슈 전에 영향 범위만 확인)
+
+### 팁
+- 이슈 생성 전 미리보기로 내용을 확인합니다
+- 라벨은 자동 매핑됩니다
+
+---
+
+## compound
+
+### 특징
+PR 완료 후 **컨텍스트 파일과 PR 코멘트에서 러닝(learning)을 추출**하여 `docs/learnings/`에 구조화된 문서로 저장합니다.
+문제 유형을 분류하고 YAML frontmatter를 포함합니다.
+
+### 언제 쓰나
+- PR을 마무리한 후 배운 것을 기록하고 싶을 때
+- 팀 지식을 축적하고 싶을 때
+
+### 시나리오 예시
+> (PR #42 머지 후) "/compound" → PR/브랜치 감지 → 컨텍스트 파일 + PR 코멘트 병렬 수집 → 가치 있는 피드백 필터링 → 문제 유형 분류 → `docs/learnings/session-auth-timeout.md` 생성
+
+### 트리거 키워드
+`/compound`, `compound this`, `document learnings`, `save what we learned`
+
+### 관련 스킬
+- **이전**: `/pr-review-handler` (리뷰 처리 완료 후)
+- **이전**: `/gh-pr-create` (PR 생성 후)
+
+### 팁
+- PR 컨텍스트가 있어야 효과적입니다
+- 자동으로 문제 유형을 분류합니다
+
+---
+
+## ralph
+
+### 특징
+**DoD(Definition of Done) 기반 반복 완료 루프**입니다. Stop hook으로 프롬프트를 재주입하고,
+독립 검증 에이전트(ralph-verifier)가 별도 컨텍스트에서 DoD 항목을 검증합니다.
+모든 항목이 통과할 때까지 반복합니다.
+
+### 언제 쓰나
+- 작업이 "확실히 끝났다"는 보장이 필요할 때
+- spec.json 없이 단일 태스크를 완료까지 반복하고 싶을 때
+
+### 시나리오 예시
+> "/ralph 로그인 페이지 리팩토링" → DoD 기준 3-7개 제안 → 사용자 확인 → 작업 시작 → Stop hook이 미완료 항목 감지 시 재주입 → ralph-verifier가 독립 검증 → 모든 DoD 통과 → 완료
+
+### 트리거 키워드
+`/ralph`, `ralph loop`, `DoD 루프`, `반복 작업`, `완료 검증 루프`, `keep going until done`
+
+### 관련 스킬
+- **품질 개선**: `/rulph` (DoD가 아닌 루브릭 기반 반복 개선)
+- **실행**: `/execute` (spec.json 기반 실행)
+
+### 팁
+- 최대 10 이터레이션 회로 차단기가 있습니다
+- 검증은 별도 컨텍스트의 에이전트가 수행하므로 self-confirming bias를 방지합니다
