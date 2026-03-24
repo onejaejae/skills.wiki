@@ -1,6 +1,6 @@
 # Skills 카탈로그
 
-Claude Code에서 사용할 수 있는 user-scope 스킬 36개의 가이드입니다.
+Claude Code에서 사용할 수 있는 user-scope 스킬 37개의 가이드입니다.
 **"지금 나한테 필요한 스킬이 뭐지?"** 를 빠르게 찾기 위한 문서입니다.
 
 ---
@@ -35,6 +35,7 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 36개의 가이드입�
 | 새 스킬을 만들고 싶을 때 | `/skill-creator` | 스킬 생성 6단계 가이드 |
 | 어떤 스킬을 써야 할지 모를 때 | `/skill-guide` | 상황에 맞는 스킬 추천 |
 | 스킬을 TDD로 테스트하고 싶을 때 | `/writing-skills` | TDD 기반 스킬 작성 및 검증 |
+| 이력서를 체계적으로 분석하고 싶을 때 | `/resume-review` | PARIS 프레임워크 기반 이력서 A-Z 분석 |
 | 버그를 근본 원인부터 잡고 싶을 때 | `/bugfix` | 진단 → spec.json → 자동 수정 원샷 파이프라인 |
 | push 전 변경사항을 검증하고 싶을 때 | `/check` | 프로젝트 룰 체크리스트 기반 검증 |
 | PR 후 배운 것을 기록하고 싶을 때 | `/compound` | PR 컨텍스트에서 러닝 문서 추출 |
@@ -109,13 +110,14 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 36개의 가이드입�
 | `execute` | spec.json 기반 자동 실행 오케스트레이터 |
 | `scope` | 병렬 에이전트로 변경 범위/영향 분석 (~90초) |
 
-### [[Content-Skills|콘텐츠]] (3개)
+### [[Content-Skills|콘텐츠]] (4개)
 
 | 스킬 | 설명 |
 |---|---|
 | `presentation-script-coach` | 슬라이드 분석 + 발표 스크립트 + 코칭 |
 | `genspark-presentation` | GenSpark PPT 생성용 아웃라인 작성 |
 | `figma-analyzer` | Figma 디자인에서 도메인/제품 이해 추출 |
+| `resume-review` | PARIS 프레임워크 기반 이력서 A-Z 분석 + 멘토링 코칭 전략 |
 
 ### [[Meta-Skills|메타]] (4개)
 
