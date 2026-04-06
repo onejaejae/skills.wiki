@@ -63,6 +63,38 @@
 
 ---
 
+## deep-interview
+
+### 특징
+`/interview`와 `/discuss`의 상위 버전입니다. **모호성(Ambiguity Score)이 0.2 이하**가 될 때까지 멈추지 않는 구조적 인터뷰입니다.
+5개 관점 패널(BREADTH_KEEPER, RESEARCHER, SIMPLIFIER, ARCHITECT, SEED_CLOSER)이 라운드별로 자동 전환되며 질문을 생성합니다.
+
+### 언제 쓰나
+- `/discuss`로 탐색했는데 아직 모호할 때
+- 중요한 결정 전에 가정을 모두 드러내고 싶을 때
+- 팀/에이전트와 출발점을 완전히 맞추고 싶을 때
+
+### 시나리오 예시
+> "글쓰기 프레임워크를 만들고 싶은데 구체적으로 뭘 정해야 하는지 모르겠어" → `/deep-interview` →
+> Seed Capture(주제, 가정, 미지 목록) → Round 1~N(관점 패널 기반 질문) →
+> Ambiguity Check(Goal/Constraint/Success 채점) → 0.2 이하 달성 → Close + 핸드오프
+
+### 트리거 키워드
+`딥 인터뷰`, `제대로 싱크 맞추자`, `가정 드러내기`, `deep interview`, `모호성 제거`, `뭘 만들어야 하는지 명확히 하자`, `끝까지 파고들자`
+
+### 관련 스킬
+- **이전**: `/discuss` (가벼운 탐색이 먼저일 때)
+- **이후**: `/spec-generator` (인터뷰 결과로 기획서 생성)
+- **대안**: `/interview` (코드베이스 기반 스펙 도출이 목적일 때)
+
+### 팁
+- 최소 3라운드 후부터 Ambiguity Check가 시작됩니다
+- DECIDE_LATER로 마킹한 항목은 점수 감점 없이 의도적으로 보류됩니다
+- 한 번에 질문 1개만 — 배치 금지
+- 사용자가 "그냥 끝내자"해도 score > 0.2이면 한 라운드 더 진행합니다
+
+---
+
 ## discuss
 
 ### 특징

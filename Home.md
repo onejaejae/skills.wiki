@@ -1,6 +1,6 @@
 # Skills 카탈로그
 
-Claude Code에서 사용할 수 있는 user-scope 스킬 37개의 가이드입니다.
+Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입니다.
 **"지금 나한테 필요한 스킬이 뭐지?"** 를 빠르게 찾기 위한 문서입니다.
 
 ---
@@ -12,6 +12,7 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 37개의 가이드입�
 | 아이디어가 막연할 때 | `/ideation` | 발산-수렴 구조로 아이디어를 구체화 |
 | 요구사항이 모호할 때 | `/interview` | 역질문으로 요구사항을 체계적으로 추출 |
 | 같이 생각을 정리하고 싶을 때 | `/discuss` | 소크라테스식 대화로 생각 정리 |
+| 모호성을 0에 가깝게 줄이고 싶을 때 | `/deep-interview` | 0.2 이하 달성까지 멈추지 않는 구조적 인터뷰 |
 | 기획서를 처음부터 만들어야 할 때 | `/spec-pipeline` | 인터뷰 → 기획서 생성 → 검증 3단계 자동화 |
 | 요구사항을 인터뷰로 뽑아야 할 때 | `/spec-interview` | 비즈니스 언어로 기획자와 요구사항 인터뷰 |
 | 정리된 요구사항을 기획서로 변환할 때 | `/spec-generator` | 8섹션 기획서 자동 생성 |
@@ -31,6 +32,8 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 37개의 가이드입�
 | 코드 동작 원리를 이해하고 싶을 때 | `/explaining-code` | 데이터 추적, 다이어그램, 비유로 코드 설명 |
 | 발표 스크립트가 필요할 때 | `/presentation-script-coach` | 슬라이드 분석 + 스크립트 + 발표 코칭 |
 | PPT 아웃라인을 만들어야 할 때 | `/genspark-presentation` | GenSpark 최적화 프레젠테이션 아웃라인 |
+| URL/아티클을 깊이 이해하고 싶을 때 | `/digest` | 링크를 읽고 교수님 스타일 설명 제공 |
+| 팀에 작업 내용을 공유해야 할 때 | `/work-share` | 5가지 유형(완료/진행중/의견요청/해결/회고) 메시지 생성 |
 | Figma 디자인을 분석해야 할 때 | `/figma-analyzer` | 디자인에서 도메인/제품 이해 추출 |
 | 새 스킬을 만들고 싶을 때 | `/skill-creator` | 스킬 생성 6단계 가이드 |
 | 어떤 스킬을 써야 할지 모를 때 | `/skill-guide` | 상황에 맞는 스킬 추천 |
@@ -51,13 +54,14 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 37개의 가이드입�
 
 ## 카테고리별 스킬 목록
 
-### [[Planning-Skills|기획/설계]] (7개)
+### [[Planning-Skills|기획/설계]] (8개)
 
 | 스킬 | 설명 |
 |---|---|
 | `interview` | 역질문으로 요구사항을 체계적으로 추출 |
 | `ideation` | 막연한 아이디어를 구체적인 계획으로 발전 |
 | `discuss` | 소크라테스식 대화로 생각 정리 |
+| `deep-interview` | 모호성 0.2 이하까지 멈추지 않는 구조적 인터뷰 |
 | `spec-interview` | 비즈니스 언어로 요구사항 인터뷰 |
 | `spec-generator` | 정리된 요구사항을 8섹션 기획서로 변환 |
 | `spec-pipeline` | interview → generator → reviewer 3단계 파이프라인 |
@@ -110,13 +114,15 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 37개의 가이드입�
 | `execute` | spec.json 기반 자동 실행 오케스트레이터 |
 | `scope` | 병렬 에이전트로 변경 범위/영향 분석 (~90초) |
 
-### [[Content-Skills|콘텐츠]] (4개)
+### [[Content-Skills|콘텐츠]] (6개)
 
 | 스킬 | 설명 |
 |---|---|
 | `presentation-script-coach` | 슬라이드 분석 + 발표 스크립트 + 코칭 |
 | `genspark-presentation` | GenSpark PPT 생성용 아웃라인 작성 |
 | `figma-analyzer` | Figma 디자인에서 도메인/제품 이해 추출 |
+| `digest` | URL/링크를 읽고 교수님 스타일 설명 제공 |
+| `work-share` | 팀 작업 공유 메시지 생성 (5가지 유형: 완료/진행중/의견요청/해결/회고) |
 | `resume-review` | PARIS 프레임워크 기반 이력서 A-Z 분석 + 멘토링 코칭 전략 |
 
 ### [[Meta-Skills|메타]] (4개)
