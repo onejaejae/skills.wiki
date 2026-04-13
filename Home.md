@@ -1,6 +1,6 @@
 # Skills 카탈로그
 
-Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입니다.
+Claude Code에서 사용할 수 있는 user-scope 스킬 58개의 가이드입니다.
 **"지금 나한테 필요한 스킬이 뭐지?"** 를 빠르게 찾기 위한 문서입니다.
 
 ---
@@ -49,6 +49,23 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입�
 | 산출물 품질을 루브릭으로 개선하고 싶을 때 | `/rulph` | 멀티 모델 채점 + 자율 개선 루프 |
 | 변경의 영향 범위를 빠르게 파악하고 싶을 때 | `/scope` | 병렬 에이전트로 변경 범위 분석 (~90초) |
 | 빠른 Go/No-Go 판단이 필요할 때 | `/tribunal` | Risk/Value/Feasibility 3관점 적대적 리뷰 |
+| Jira 티켓을 분석/정리하고 싶을 때 | `/jira:recon` | Jira 티켓 A-Z 리서치 리포트 생성 |
+| 티켓의 코드 영향도를 파악하고 싶을 때 | `/jira:assess` | 6에이전트 병렬 코드베이스 영향 분석 |
+| Jira 서브태스크를 일괄 생성하고 싶을 때 | `/jira:dispatch` | 스코프 리포트 기반 서브태스크 배치 생성 |
+| 티켓 분석부터 서브태스크까지 한 번에 | `/jira:ops` | recon → assess → interview → dispatch 파이프라인 |
+| 로그인 필요한 페이지를 조사해야 할 때 | `/logged-in-browser-research` | 인증된 Chrome 세션으로 콘텐츠 추출 |
+| 비즈니스 가치를 검증하고 싶을 때 | `/plan-ceo-review` | 10개 질문으로 BUILD/PIVOT/KILL 판정 |
+| 엔지니어링 계획을 검증하고 싶을 때 | `/plan-eng-review` | 20개 질문으로 READY/NOT_READY 판정 |
+| PR 변경점을 빠르게 요약하고 싶을 때 | `/pr-diff-summary` | 3줄 요약 + 파일별 리스크 히트맵 |
+| 작업 전 환경이 안전한지 확인하고 싶을 때 | `/pre-flight` | CLAUDE.md 기반 환경 CLEAR/WARNING/BLOCKED 판정 |
+| 세션 시작 시 컨텍스트를 고정하고 싶을 때 | `/session-init` | 브랜치/PR/스코프 자동 감지 + 고정 |
+| 디자인대로 구현되었는지 확인하고 싶을 때 | `/visual-verdict` | 레퍼런스 vs 스크린샷 5축 비교 + 점수 판정 |
+| 고품질 스킬을 체계적으로 만들고 싶을 때 | `/skill-forge` | 멀티 모델 test-score-improve 루프 |
+| 광고 없는 진짜 맛집을 찾고 싶을 때 | `/honest-matjip` | 리뷰어 프로필 분석 기반 신뢰 맛집 추천 |
+| SiS 앱 배포를 자동 검증하고 싶을 때 | `/sis-verifier` | CDP로 cross-origin iframe 8개 체크포인트 검증 |
+| 해커톤 제품을 평가/개선하고 싶을 때 | `/hackathon-judge` | 60점 루브릭 채점 + 자동 개선 루프 |
+| 마크다운에 인터랙티브 피드백을 남기고 싶을 때 | `/plannotator-annotate` | 마크다운 파일 어노테이션 UI |
+| 마지막 응답에 피드백을 남기고 싶을 때 | `/plannotator-last` | 마지막 어시스턴트 응답 어노테이션 |
 
 ---
 
@@ -67,7 +84,7 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입�
 | `spec-pipeline` | interview → generator → reviewer 3단계 파이프라인 |
 | `spec-reviewer` | 기획서의 개발 준비 상태 검증 (PASS/FAIL) |
 
-### [[Research-Skills|조사/탐색]] (4개)
+### [[Research-Skills|조사/탐색]] (5개)
 
 | 스킬 | 설명 |
 |---|---|
@@ -75,8 +92,9 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입�
 | `google-search` | Chrome 브라우저로 구글 검색 및 콘텐츠 추출 |
 | `reference-seek` | 내부 패턴 + GitHub + 공식 문서에서 참고 코드 탐색 |
 | `tech-decision` | 기술 A vs B 체계적 비교 분석 및 점수화 |
+| `logged-in-browser-research` | 인증된 Chrome 세션으로 로그인 필요 페이지 콘텐츠 추출 |
 
-### [[Review-Skills|리뷰/검증]] (5개)
+### [[Review-Skills|리뷰/검증]] (12개)
 
 | 스킬 | 설명 |
 |---|---|
@@ -85,8 +103,15 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입�
 | `check` | push 전 프로젝트 룰 체크리스트 기반 변경사항 검증 |
 | `tribunal` | Risk/Value/Feasibility 3관점 적대적 리뷰 (Go/No-Go) |
 | `council` | 동적 패널 다중 관점 토론 위원회 + step-back 심판 |
+| `plan-ceo-review` | 비즈니스 가치 관점 10개 질문 BUILD/PIVOT/KILL 판정 |
+| `plan-eng-review` | 엔지니어링 계획 20개 질문 READY/NOT_READY 판정 |
+| `pr-diff-summary` | PR diff 3줄 요약 + 파일별 리스크 히트맵 |
+| `pre-flight` | CLAUDE.md 기반 작업 전 환경 안전 체크 (CLEAR/WARNING/BLOCKED) |
+| `visual-verdict` | 레퍼런스 vs 구현 스크린샷 5축 비교 시각적 QA |
+| `hackathon-judge` | Snowflake 해커톤 60점 루브릭 채점 + 자동 개선 루프 |
+| `sis-verifier` | SiS 앱 배포 후 CDP 기반 8개 체크포인트 자동 검증 |
 
-### [[Automation-Skills|자동화]] (7개)
+### [[Automation-Skills|자동화]] (14개)
 
 | 스킬 | 설명 |
 |---|---|
@@ -97,13 +122,21 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입�
 | `issue` | 코드베이스 영향 분석 + 구조화된 GitHub 이슈 생성 |
 | `compound` | PR 컨텍스트에서 러닝 문서 추출 및 저장 |
 | `ralph` | DoD 기반 반복 완료 루프 (Stop hook + 독립 검증) |
+| `jira-recon` | Jira 티켓 A-Z 리서치 리포트 생성 |
+| `jira-assess` | 6에이전트 병렬 코드베이스 영향도 분석 |
+| `jira-dispatch` | 스코프 리포트 기반 Jira 서브태스크 배치 생성 |
+| `jira-ops` | Jira 티켓 → 서브태스크 4단계 파이프라인 |
+| `session-init` | 세션 시작 시 브랜치/PR/스코프 컨텍스트 고정 |
 
-### [[Thinking-Skills|사고 도구]] (2개)
+### [[Thinking-Skills|사고 도구]] (5개)
 
 | 스킬 | 설명 |
 |---|---|
 | `stepback` | 한 발 물러서 방향 점검 (10줄 이내) |
 | `mirror` | 이해한 내용을 구조화해서 확인 |
+| `plannotator-annotate` | 마크다운 파일 인터랙티브 어노테이션 UI |
+| `plannotator-last` | 마지막 어시스턴트 응답 어노테이션 |
+| `plannotator-review` | 코드 변경/PR 인터랙티브 리뷰 UI |
 
 ### [[Coding-Skills|코딩/실행]] (4개)
 
@@ -114,7 +147,7 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입�
 | `execute` | spec.json 기반 자동 실행 오케스트레이터 |
 | `scope` | 병렬 에이전트로 변경 범위/영향 분석 (~90초) |
 
-### [[Content-Skills|콘텐츠]] (6개)
+### [[Content-Skills|콘텐츠]] (7개)
 
 | 스킬 | 설명 |
 |---|---|
@@ -124,8 +157,9 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입�
 | `digest` | URL/링크를 읽고 교수님 스타일 설명 제공 |
 | `work-share` | 팀 작업 공유 메시지 생성 (5가지 유형: 완료/진행중/의견요청/해결/회고) |
 | `resume-review` | PARIS 프레임워크 기반 이력서 A-Z 분석 + 멘토링 코칭 전략 |
+| `honest-matjip` | 리뷰어 프로필 분석 기반 광고 없는 진짜 맛집 추천 (서울) |
 
-### [[Meta-Skills|메타]] (4개)
+### [[Meta-Skills|메타]] (5개)
 
 | 스킬 | 설명 |
 |---|---|
@@ -133,3 +167,4 @@ Claude Code에서 사용할 수 있는 user-scope 스킬 40개의 가이드입�
 | `skill-guide` | 상황에 맞는 스킬 추천 |
 | `writing-skills` | TDD 기반 스킬 작성 및 테스트 |
 | `rulph` | 멀티 모델 루브릭 채점 + 자율 개선 루프 |
+| `skill-forge` | 멀티 모델 test-score-improve 루프 고품질 스킬 생성 파이프라인 |

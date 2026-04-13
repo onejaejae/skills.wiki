@@ -119,3 +119,31 @@ RED(실패 시나리오 작성) → GREEN(최소 SKILL.md로 해결) → REFACTO
 - 정체(stagnation)나 회귀(regression) 감지 시 자동 중단
 - 임계값(threshold)과 하한선(floor) 모두 충족해야 통과
 - 멀티 모델 채점으로 단일 모델 편향을 방지합니다
+
+---
+
+## skill-forge
+
+### 특징
+**고품질 스킬 생성 통합 파이프라인**입니다. define → research → plan → create → test → score → improve → package 단계를 순차 실행하며, **test-score-improve 루프**를 멀티 모델(Codex/Gemini/Claude) 평가로 반복합니다. 4축 루브릭(트리거 정확도, 출력 품질, 회복력, 토큰 효율)으로 채점하고, 전체 70점 이상 + 각 축 60점 이상이 될 때까지 자동 개선합니다.
+
+### 언제 쓰나
+- 드래프트가 아닌 **테스트되고 검증된 고품질 스킬**을 만들고 싶을 때
+- 기존 스킬을 대폭 리라이팅할 때
+- `skill-creator`보다 더 체계적인 품질 보장이 필요할 때
+
+### 시나리오 예시
+> "/skill-forge 코드 리뷰 스킬 만들어줘" → Phase 0: 목적+복잡도 판단 → Phase 1: 리서치(필요 시) → Phase 2: 설계서+eval 케이스 정의 → Phase 3: SKILL.md 초안 → Phase 4-6: test-score-improve 루프(baseline 비교 → 4축 채점 68점 → 최약점 개선 → 재채점 75점 → 통과) → Phase 7: 패키징
+
+### 트리거 키워드
+`/skill-forge`, `스킬 포지`, `forge a skill`, `고품질 스킬`, `스킬 제대로 만들자`, `하네스로 스킬 만들자`
+
+### 관련 스킬
+- **가벼운 생성**: `/skill-creator` (간단한 6단계 스킬 생성)
+- **TDD 작성**: `/writing-skills` (TDD 기반 스킬 작성)
+- **루브릭 개선**: `/rulph` (임의 산출물의 루브릭 기반 개선)
+
+### 팁
+- `skill-creator`보다 시간이 더 걸리지만 품질이 보장됩니다
+- 각 축 60점 이상 + 전체 70점 이상이 통과 기준입니다
+- 멀티 모델 평가로 편향을 방지합니다
